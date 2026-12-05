@@ -48,13 +48,7 @@ const getNyknycAppId = (): string => {
 
 import type { Chain } from "wagmi/chains";
 
-// Supported network chain IDs
-export const SUPPORTED_CHAIN_IDS = {
-  SEPOLIA: 11155111,
-  ETHEREUM: 1,
-  ARBITRUM: 42161,
-  HARDHAT: 31337,
-} as const;
+import { SUPPORTED_CHAIN_IDS } from "./chains";
 
 // Map of supported chain IDs to wagmi chain objects
 const chainMap: Record<number, Chain> = {

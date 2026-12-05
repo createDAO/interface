@@ -1,4 +1,4 @@
-import { SUPPORTED_CHAIN_IDS } from "./wagmi";
+import { SUPPORTED_CHAIN_IDS } from "./chains";
 
 interface FactoryAddressConfig {
   isAvailable: boolean;

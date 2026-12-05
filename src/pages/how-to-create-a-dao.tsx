@@ -856,10 +856,6 @@ const HowToCreateDaoPage: React.FC = () => {
   );
 };
 
-// Content only, no wallet features: rendered on the server so search engines and link
-// previews get the full page (see _app.tsx).
-(HowToCreateDaoPage as React.FC & { renderOnServer?: boolean }).renderOnServer = true;
-
 export const getStaticProps: GetStaticProps = async ({ locale }) => {
   return {
     props: {

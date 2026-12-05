@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import ethereumIcon from '../../assets/networks/ethereum.png';
 import arbitrumIcon from '../../assets/networks/arbitrum.png';
 

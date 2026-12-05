@@ -243,9 +243,6 @@ const BlogPostPage = ({ meta, source, headings, faq, related }: Props) => {
   );
 };
 
-// Blog pages have no wallet features, so _app renders them on the server (see _app.tsx).
-BlogPostPage.renderOnServer = true;
-
 export const getStaticPaths: GetStaticPaths = async ({ locales = ['en'] }) => {
   const { getPostSlugs } = await import('../../lib/blog');
   const slugs = getPostSlugs();

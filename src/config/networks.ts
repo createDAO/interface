@@ -1,5 +1,5 @@
 import { NetworkInfo } from "../types/dao";
-import { SUPPORTED_CHAIN_IDS } from "./wagmi";
+import { SUPPORTED_CHAIN_IDS } from "./chains";
 
 // Import network icons
 import ethereumIcon from "../assets/networks/ethereum.png";

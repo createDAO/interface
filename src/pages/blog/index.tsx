@@ -158,8 +158,6 @@ const BlogIndexPage = ({ posts }: Props) => {
   );
 };
 
-BlogIndexPage.renderOnServer = true;
-
 export const getStaticProps: GetStaticProps<Props> = async ({ locale }) => {
   const { getAllPosts } = await import('../../lib/blog');
   return {

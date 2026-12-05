@@ -32,7 +32,7 @@ const nextConfig = {
     } : false,
   },
   // Package import optimization for better performance
-  transpilePackages: ['@tanstack/react-query', '@tanstack/react-query-devtools', 'wagmi'],
+  transpilePackages: ['wagmi'],
   
   // Package import optimization for better performance
   experimental: {

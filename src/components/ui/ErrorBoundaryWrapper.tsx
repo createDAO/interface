@@ -1,5 +1,5 @@
 import React from 'react';
-import { ErrorBoundary } from './';
+import ErrorBoundary from './ErrorBoundary';
 
 interface ErrorBoundaryWrapperProps {
   children: React.ReactNode;

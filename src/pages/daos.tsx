@@ -4,7 +4,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import { GetStaticProps } from 'next';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from 'next-i18next/pages';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useDAOs } from 'daocafe-sdk';
 import nextI18NextConfig from '../../next-i18next.config.js';
 import Layout from '../components/layout/Layout';
@@ -84,7 +85,7 @@ const getChainName = (chainId: number): string => {
   return CHAIN_NAMES[chainId] || `Chain ${chainId}`;
 };
 
-const DAOsPage: React.FC = () => {
+const DAOsList: React.FC = () => {
   const { t } = useTranslation('daos');
   const [selectedChain, setSelectedChain] = useState<number | 'all'>('all');
   const [cursor, setCursor] = useState<string | undefined>(undefined);
@@ -118,7 +119,9 @@ const DAOsPage: React.FC = () => {
         <meta name="description" content={t('meta.description', 'View all DAOs deployed through CreateDAO')} />
       </Head>
 
-      <div className="max-w-7xl mx-auto px-4 py-8 sm:py-12">
+      {/* min-h-screen: the list loads in the browser, so keep the footer below the fold
+          until it arrives instead of letting it jump down (layout shift) */}
+      <div className="max-w-7xl mx-auto px-4 py-8 sm:py-12 min-h-screen">
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-2">
@@ -416,6 +419,28 @@ const DAOsPage: React.FC = () => {
         )}
       </div>
     </Layout>
+  );
+};
+
+// useDAOs (daocafe-sdk) is built on react-query. The list loads in the browser from
+// /api/daocafe; the rest of the page is in the server-rendered HTML.
+// One client per browser tab, so the list stays cached when the visitor leaves and comes back.
+let browserQueryClient: QueryClient | undefined;
+const createQueryClient = () =>
+  new QueryClient({
+    defaultOptions: {
+      queries: { staleTime: 1000 * 60 * 5, gcTime: 1000 * 60 * 30, refetchOnWindowFocus: false, retry: 1 },
+    },
+  });
+const getQueryClient = () =>
+  typeof window === 'undefined' ? createQueryClient() : (browserQueryClient ??= createQueryClient());
+
+const DAOsPage: React.FC = () => {
+  const [queryClient] = useState(getQueryClient);
+  return (
+    <QueryClientProvider client={queryClient}>
+      <DAOsList />
+    </QueryClientProvider>
   );
 };
 
