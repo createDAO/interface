@@ -164,8 +164,12 @@ For WalletConnect and DRPC you can set:
 
 ```bash
 NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=your_walletconnect_project_id
-NEXT_PUBLIC_DRPC_API_KEY=your_drpc_api_key
+DRPC_API_KEY=your_drpc_api_key
 ```
+
+`DRPC_API_KEY` is server-only. The browser reaches dRPC through the app's own proxy
+(`/api/rpc/[chainId]`), so the key is never bundled into client code. Without it the app
+uses public RPCs.
 
 ### Run
 

@@ -2,6 +2,7 @@ import * as wagmiChains from "wagmi/chains";
 import { createConfig, http, cookieStorage, createStorage, fallback, type Transport } from "wagmi";
 import { metaMask, coinbaseWallet, walletConnect, injected } from "wagmi/connectors";
 import { nyknyc } from "@nyknyc/wagmi-connector";
+import { DRPC_NETWORKS } from "./drpc";
 
 // Create a singleton instance of WalletConnect to prevent multiple initializations
 let walletConnectInstance: ReturnType<typeof walletConnect> | null = null;
@@ -63,13 +64,6 @@ const chainMap: Record<number, Chain> = {
   [SUPPORTED_CHAIN_IDS.HARDHAT]: wagmiChains.hardhat,
 };
 
-// DRPC network name mapping for supported chains
-const DRPC_NETWORK_NAMES: Record<number, string> = {
-  [SUPPORTED_CHAIN_IDS.SEPOLIA]: "sepolia",
-  [SUPPORTED_CHAIN_IDS.ETHEREUM]: "ethereum",
-  [SUPPORTED_CHAIN_IDS.ARBITRUM]: "arbitrum",
-};
-
 // Public fallback RPC URLs for supported chains
 const PUBLIC_RPC_URLS: Record<number, string[]> = {
   [SUPPORTED_CHAIN_IDS.SEPOLIA]: [
@@ -86,18 +80,12 @@ const PUBLIC_RPC_URLS: Record<number, string[]> = {
   ],
 };
 
-// Create DRPC URL for a given chain
-const getDrpcUrl = (chainId: number): string | null => {
-  const network = DRPC_NETWORK_NAMES[chainId];
-  if (!network) return null;
-
-  const apiKey = process.env.NEXT_PUBLIC_DRPC_API_KEY;
-  if (!apiKey) {
-    console.warn("DRPC API key not configured, using public RPCs only");
-    return null;
-  }
-
-  return `https://lb.drpc.org/ogrpc?network=${network}&dkey=${apiKey}`;
+// Our own RPC proxy (/api/rpc/[chainId]), which forwards to dRPC with a
+// server-side key. Browser only: during SSR no RPC calls are made, so the
+// public fallbacks below are enough there.
+const getProxyRpcUrl = (chainId: number): string | null => {
+  if (!DRPC_NETWORKS[chainId] || typeof window === "undefined") return null;
+  return `${window.location.origin}/api/rpc/${chainId}`;
 };
 
 // Create transport with fallbacks for a chain
@@ -109,10 +97,10 @@ const createChainTransport = (chainId: number) => {
 
   const transports: ReturnType<typeof http>[] = [];
 
-  // Add DRPC as primary if available
-  const drpcUrl = getDrpcUrl(chainId);
-  if (drpcUrl) {
-    transports.push(http(drpcUrl));
+  // Add our dRPC proxy as primary if available
+  const proxyUrl = getProxyRpcUrl(chainId);
+  if (proxyUrl) {
+    transports.push(http(proxyUrl));
   }
 
   // Add public fallback RPCs

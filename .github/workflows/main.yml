@@ -73,7 +73,7 @@ jobs:
             # Create/update .env file with required environment variables
             echo \"NGINX_SERVER_NAME=${{ secrets.NGINX_SERVER_NAME }}\" > .env && \
             echo \"NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=${{ secrets.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID }}\" >> .env && \
-            echo \"NEXT_PUBLIC_DRPC_API_KEY=${{ secrets.NEXT_PUBLIC_DRPC_API_KEY }}\" >> .env && \
+            echo \"DRPC_API_KEY=${{ secrets.DRPC_API_KEY }}\" >> .env && \
             echo \"NEXT_PUBLIC_NYKNYC_APP_ID=${{ secrets.NEXT_PUBLIC_NYKNYC_APP_ID }}\" >> .env && \
             echo \"SENTRY_AUTH_TOKEN=${{ secrets.SENTRY_AUTH_TOKEN }}\" >> .env && \
             
