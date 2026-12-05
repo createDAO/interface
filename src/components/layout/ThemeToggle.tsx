@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from 'next-i18next/pages'; // same instance as appWithTranslation, also during SSR
 import { ThemeContext } from './ThemeContext';
 
 const ThemeToggle: React.FC = () => {

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from 'next-i18next/pages'; // same instance as appWithTranslation, also during SSR
 
 interface NavigationProps {
   isMobile?: boolean;
@@ -19,7 +19,8 @@ const Navigation: React.FC<NavigationProps> = ({ isMobile = false }) => {
   }, []);
 
   // Function to check if a path is active
-  const isActive = (path: string) => router.pathname === path;
+  const isActive = (path: string) =>
+    router.pathname === path || (path === '/blog' && router.pathname.startsWith('/blog/'));
 
   // Base link classes
   const baseLinkClasses = "text-gray-700 hover:text-primary-600 dark:text-gray-300 dark:hover:text-primary-400";
@@ -96,12 +97,12 @@ const Navigation: React.FC<NavigationProps> = ({ isMobile = false }) => {
       >
         {t('daoFeatures')}
       </Link>
-      <a
+      <Link
         href="/blog"
         className={isMobile ? getMobileLinkClasses('/blog') : getLinkClasses('/blog')}
       >
         {t('blog')}
-      </a>
+      </Link>
     </>
   );
 };

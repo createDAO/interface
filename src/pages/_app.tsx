@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import type { AppProps } from 'next/app';
+import type { NextComponentType } from 'next';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { WagmiProvider, cookieToInitialState, type State } from 'wagmi';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -11,6 +12,11 @@ import ErrorBoundaryWrapper from '../components/ui/ErrorBoundaryWrapper';
 import nextI18NextConfig from '../../next-i18next.config.js';
 import { GA_MEASUREMENT_ID } from '../utils/analytics';
 import '../styles/globals.css';
+
+// A page can set `Page.renderOnServer = true` when it has no wallet features (the blog).
+// Such pages skip the mount guard below and the wallet provider, so their HTML, <title>
+// and meta tags are in the server response for search engines and link previews.
+type AppPage = NextComponentType & { renderOnServer?: boolean };
 
 function MyApp({ Component, pageProps }: AppProps & { initialWagmiState?: State }) {
   const router = useRouter();
@@ -42,6 +48,17 @@ function MyApp({ Component, pageProps }: AppProps & { initialWagmiState?: State 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  if ((Component as AppPage).renderOnServer) {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <ErrorBoundaryWrapper>
+          <Component {...pageProps} key={router.locale} />
+        </ErrorBoundaryWrapper>
+        <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
+      </QueryClientProvider>
+    );
+  }
 
   // Don't render until mounted to prevent double initialization of connectors
   if (!mounted) {

@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Logo from './Logo';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from 'next-i18next/pages'; // same instance as appWithTranslation, also during SSR
 
 const Footer: React.FC = () => {
   const { t } = useTranslation('common');
@@ -88,9 +88,9 @@ const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <a href="/blog" className="text-gray-600 hover:text-primary-600 dark:text-gray-400 dark:hover:text-primary-400">
+                <Link href="/blog" className="text-gray-600 hover:text-primary-600 dark:text-gray-400 dark:hover:text-primary-400">
                   {t('footer.blog')}
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

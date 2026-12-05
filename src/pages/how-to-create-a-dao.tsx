@@ -1,7 +1,7 @@
 import React from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import { GetStaticProps } from 'next';
 import nextI18NextConfig from '../../next-i18next.config.js';
@@ -855,6 +855,10 @@ const HowToCreateDaoPage: React.FC = () => {
     </Layout>
   );
 };
+
+// Content only, no wallet features: rendered on the server so search engines and link
+// previews get the full page (see _app.tsx).
+(HowToCreateDaoPage as React.FC & { renderOnServer?: boolean }).renderOnServer = true;
 
 export const getStaticProps: GetStaticProps = async ({ locale }) => {
   return {
